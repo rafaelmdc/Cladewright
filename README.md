@@ -6,7 +6,7 @@ and you'll get a hint showing how many are still hidden.
 
 [Play Cladewright](https://cladewright.duarte-correia.pt) · [Run locally](docs/engineering/development.md) · [Read the docs](docs/README.md)
 
-![Time Attack gameplay. Lion and brown bear appear on the radial tree, then polar bear joins brown bear under Ursus. Hovering over polar bear opens its species card.](docs/media/time-attack.gif)
+![Time Attack demo. The player selects Birds and Mammals, adds polar bear beside brown bear, and hovers to read its species card. Later in the run, peregrine falcon becomes the 24th animal on the tree.](docs/media/time-attack.gif)
 
 <sub>Polar bear photo by Alan Wilson ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Polar_Bear_-_Alaska_%28cropped%29.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)). Species summary from [Wikipedia](https://en.wikipedia.org/wiki/Polar_bear) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).</sub>
 

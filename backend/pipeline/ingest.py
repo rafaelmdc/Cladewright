@@ -6,7 +6,7 @@ documents in BICHOv2/docs/inputs.md). Each accepted NameUsage row carries its fu
 denormalized ranked lineage, plus environment/extinct; the optional side tables add
 common names (VernacularName.tsv) and biomes (Distribution.tsv). Why ColDP over
 NCBI: a curated Linnaean checklist without NCBI's placeholder sequencing names.
-See docs/data-pipeline.md §Stage 1.
+See docs/data/data-pipeline.md §Stage 1.
 
 This is a self-contained reader so the pipeline runs without BICHO installed; the
 column contract matches BICHO's so its ingest can be swapped in later.

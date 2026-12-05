@@ -2,7 +2,7 @@
 // only VISUAL prefs (layout, scientific names, leaves, fade): gameplay settings are chosen in
 // the lobby and frozen for the run, so they never appear here. Visual prefs are global and
 // persist across runs. Rendered from the per-game schema's visual fields. See
-// docs/lobby-and-config.md.
+// docs/gameplay/lobby-and-config.md.
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";

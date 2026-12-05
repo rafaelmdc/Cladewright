@@ -27,7 +27,7 @@ from dataclasses import dataclass, field
 #              negative per_unit, a HARDER-than-default dial (less time) scores >1.0 (a bonus) and
 #              an easier one <1.0 — so tightening the clock is rewarded, not just penalised when
 #              loosened. `floor`/`cap` bound the two directions (cap defaults to 2.0).
-# Numbers are illustrative, admin-tunable starting points (see docs/lobby-and-config.md).
+# Numbers are illustrative, admin-tunable starting points (see docs/gameplay/lobby-and-config.md).
 DEFAULT_SETTING_MULTIPLIERS: dict[str, dict] = {
     "infiniteTime": {"kind": "bool", "easing_value": True, "multiplier": 0.5},
     "startSeconds": {"kind": "linear", "default": 60, "per_unit": -0.0025, "floor": 0.5, "cap": 2.0},

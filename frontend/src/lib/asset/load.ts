@@ -1,6 +1,6 @@
 // Load + intern the game-data asset. The intern step (string ids -> integer
 // indices + typed arrays) is what makes the play loop integer-only; see
-// docs/performance.md. This much is implemented because it's the load-bearing
+// docs/engineering/performance.md. This much is implemented because it's the load-bearing
 // foundation everything else builds on.
 
 import type { AssetNode, AssetTip, GameAsset, InternedAsset, TailSource } from "./types";

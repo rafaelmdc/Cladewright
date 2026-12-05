@@ -2,7 +2,7 @@
 // the lens (difficulty), the chosen pack(s), the tuning settings, and (future) the active
 // gameplay modifiers. The lobby builds one; starting threads it to the play surface. It is
 // also exactly what a multiplayer host will broadcast to a room — single-player is a room of
-// one. See docs/lobby-and-config.md.
+// one. See docs/gameplay/lobby-and-config.md.
 
 import type { Difficulty } from "../scores";
 import { gameDefaults, type GameSettings } from "./settings";

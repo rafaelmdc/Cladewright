@@ -3,7 +3,7 @@
 The web process only ever *enqueues* (``run_pipeline_job.delay(id)``) — it never imports
 the heavy pipeline deps. A SEPARATE worker container (built from Dockerfile.pipeline, with
 Braidworks + the CoL dump) consumes the queue and runs the build. Broker + result backend
-are Redis. See docs/data-pipeline.md and apps/gamedata/tasks.py.
+are Redis. See docs/data/data-pipeline.md and apps/gamedata/tasks.py.
 """
 from __future__ import annotations
 

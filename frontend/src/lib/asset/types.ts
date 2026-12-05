@@ -1,4 +1,4 @@
-// Wire shape of the game-data asset. Mirrors docs/game-asset-format.md — keep in
+// Wire shape of the game-data asset. Mirrors docs/data/game-asset-format.md — keep in
 // sync with that contract and the backend pipeline's asset.py.
 
 import type { FuseFilter } from "./membership";
@@ -77,7 +77,7 @@ export interface TailSource {
   version?: number;
   filter?: FuseFilter;
   /** the component pack's tip count — the smaller-pack-wins tie-break tries tails in
-   *  ascending size order (see resolveTarget + docs/lobby-and-config.md#name-collisions). */
+   *  ascending size order (see resolveTarget + docs/gameplay/lobby-and-config.md#name-collisions). */
   size?: number;
 }
 
@@ -117,7 +117,7 @@ export interface InternedAsset {
   tailSources?: TailSource[];
   /** MIXED packs only: target id (tip OR clade node) -> the tip count of the SMALLEST source
    *  pack that contains it. When a typed name resolves to candidates from >1 pack, the smaller
-   *  pack wins (see resolve.ts + docs/lobby-and-config.md#name-collisions). Undefined for a
+   *  pack wins (see resolve.ts + docs/gameplay/lobby-and-config.md#name-collisions). Undefined for a
    *  single-pack asset (no overlap possible → no tie-break needed). */
   packSize?: Map<string, number>;
   /** hybrid/remote: normalized queries already known to resolve to nothing (filter-rejected

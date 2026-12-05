@@ -1,7 +1,7 @@
 """
 Server-authoritative run re-scoring.
 
-A submitted Marathon run is **never trusted** for its score (docs/architecture.md). The
+A submitted Marathon run is **never trusted** for its score (docs/engineering/architecture.md). The
 client sends the ordered list of target ids it placed (the transcript); the server
 replays them against the asset and recomputes the canonical score. Unknown ids and
 duplicates contribute nothing, so a run can't be inflated by padding the transcript.

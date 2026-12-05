@@ -2,7 +2,7 @@
 // This is the single-player shape of a future multiplayer room: internally it's
 // { config, players:[you], status }, but the UI shows NO player list while it's solo (that's
 // just awkward) — participants surface only once real multiplayer exists. Start builds a
-// GameConfig and threads it (encoded) to the play surface. See docs/lobby-and-config.md.
+// GameConfig and threads it (encoded) to the play surface. See docs/gameplay/lobby-and-config.md.
 
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";

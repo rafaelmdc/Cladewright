@@ -3,7 +3,7 @@ Score / streak persistence.
 
 Scope (Phase 4): a Marathon run result, a Classic daily result, and per-user
 streaks. Leaderboard scores are validated server-side at submit time — never trust
-a posted number (see docs/architecture.md). Schema below is a starting point;
+a posted number (see docs/engineering/architecture.md). Schema below is a starting point;
 refine when Phase 3/5 game state is concrete.
 """
 from __future__ import annotations
@@ -209,7 +209,7 @@ class DailyRotationEntry(models.Model):
     manual pin cycles deterministically through the ACTIVE entries by date — so the admin
     tunes both the GAME rotation (mode) and the CLADE rotation (scope) here, no deploy. If
     the pool is empty, the daily falls back to rotating the currently-served scopes. See
-    docs/games-model.md."""
+    docs/gameplay/games-model.md."""
 
     mode = models.CharField(
         max_length=32, choices=GameMode.choices, default=GameMode.MARATHON_DAILY,
@@ -297,7 +297,7 @@ class Run(models.Model):
     # derates). 1.0 = default setup. score = round(base_score × score_multiplier).
     score_multiplier = models.FloatField(default=1.0)
     # The resolved GameConfig this run was played + scored under (mode, difficulty, scopes,
-    # settings delta, modifiers) — the audit/replay seed. See docs/lobby-and-config.md.
+    # settings delta, modifiers) — the audit/replay seed. See docs/gameplay/lobby-and-config.md.
     config = models.JSONField(default=dict, blank=True)
     asset_version = models.IntegerField()
     # Daily modes: the puzzle date this run belongs to (null for free play).
@@ -345,7 +345,7 @@ class PlayerStat(models.Model):
     )
     mode = models.CharField(max_length=32, choices=GameMode.choices)
     # The scoring unit is (mode, difficulty): "Marathon · Common" and "Marathon · Scientific"
-    # are separate games with separate stat rows. See docs/games-model.md.
+    # are separate games with separate stat rows. See docs/gameplay/games-model.md.
     difficulty = models.CharField(
         max_length=16, choices=Difficulty.choices, default=Difficulty.COMMON
     )

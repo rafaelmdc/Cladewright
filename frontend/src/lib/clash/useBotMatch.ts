@@ -211,7 +211,7 @@ export function useBotMatch(
     // "Connected" for a local match means a round is on the board (or the match is done, or
     // the pack turned out to be unplayable) — the board's waiting state keys off this.
     connected: round !== null || phase === "over" || flat,
-    ranked: false, // solo and vs-bot never rank (docs/clade-clash-design.md security model)
+    ranked: false, // solo and vs-bot never rank (docs/gameplay/clade-clash-design.md security model)
     you: { id: "you", display: "You", hp: hp.you },
     opp: { id: "bot", display: "Bot", hp: hp.bot },
     round,

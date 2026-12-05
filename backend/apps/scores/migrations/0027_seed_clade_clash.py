@@ -3,7 +3,7 @@
 Clade Clash is the distance-guessing mode: given a specimen, pick the closer relative of
 two candidates. Phase 0 is SOLO vs a bot and UNRANKED, on the same packs + lobby as Time
 Attack — so it's a GameModeConfig row like any other (route ``/clash``), and the Hub +
-lobby pick it up with no code changes. See docs/clade-clash-design.md.
+lobby pick it up with no code changes. See docs/gameplay/clade-clash-design.md.
 """
 from __future__ import annotations
 

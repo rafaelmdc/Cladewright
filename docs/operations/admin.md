@@ -29,7 +29,7 @@ process can bootstrap a one-time superuser from the `DJANGO_BOOTSTRAP_ADMIN_PASS
 The web process only **enqueues**; a separate **worker** (the pipeline image, with Braidworks
 + the CoL dump) runs the job. Add a job (`/admin/gamedata/pipelinejob/add/`):
 - **Build asset** — pick `scope_key`, `scope_filter` (CoL `rank=value[,value…]`, copy from
-  [`pipeline-jobs.md`](pipeline-jobs.md)), `enrich=braidworks`, `include_extinct`. The worker
+  [`pipeline-jobs.md`](../data/pipeline-jobs.md)), `enrich=braidworks`, `include_extinct`. The worker
   runs `build_gamedata` (auto-bumps to the next version) → `load_gamedata`; stdout streams
   into the job log; status QUEUED→RUNNING→SUCCEEDED/FAILED. **Re-queue** action re-runs one.
 - **Download CoL dump** — refreshes `data/coldp_col` (downloads ~1 GB, atomic swap, deletes
@@ -56,7 +56,7 @@ The web process only **enqueues**; a separate **worker** (the pipeline image, wi
 `_daily_plan(date)` (in `apps/scores/views.py`): a **Daily pin** for that date wins → else the
 active **rotation pool** cycles by date → else fallback to the served scopes. The daily is
 **one shot per day** (the scope is pinned server-side; a second submit returns 409) and feeds
-**one global day streak** (sentinel key `"daily"`). See [`games-model.md`](games-model.md).
+**one global day streak** (sentinel key `"daily"`). See [`games-model.md`](../gameplay/games-model.md).
 
 ## Safety notes
 

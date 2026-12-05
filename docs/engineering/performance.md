@@ -61,7 +61,7 @@ So per name, label bookkeeping is `O(L)` and the set of candidate labels is tiny
 
 ### 4. Deepest-branch roll-up, computed locally
 
-The display rule (see [`marathon-design.md`](marathon-design.md#why-this-doesnt-clutter)):
+The display rule (see [`marathon-design.md`](../gameplay/marathon-design.md#why-this-doesnt-clutter)):
 show the count on the **deepest** eligible branch; a parent rolls up nested
 eligible descendants into one label. Because only the named tip's path changed,
 recompute placement **only along that path**:
@@ -129,7 +129,7 @@ stays small.
 Complete packs resolve guesses in the browser. Large scopes can fetch an
 uncached name and lineage from the API. The browser continues to place the
 guess and score it locally. The server validates the transcript on submit.
-See [Large scopes](huge-scope-hybrid.md) for lookup and caching details.
+See [Large scopes](../data/huge-scope-hybrid.md) for lookup and caching details.
 
 ## Complexity summary
 

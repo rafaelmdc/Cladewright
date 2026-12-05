@@ -5,7 +5,7 @@ websockets, so the whole game — round draw, lock-ins, difference-model damage,
 deadline — is unit-testable without any I/O. The consumer (transport) and the store
 (persistence) wrap this; they never re-implement a rule.
 
-Health model mirrors Phase 0 (docs/clade-clash-design.md#the-loop): both sides start at
+Health model mirrors Phase 0 (docs/gameplay/clade-clash-design.md#the-loop): both sides start at
 HP_MAX, a round is a DIFFERENCE model — only the side whose outcome differs from the other
 takes ``engine.damage(gap)`` — and the first to 0 HP is eliminated. A missing lock-in by
 the deadline counts as a wrong pick.

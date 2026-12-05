@@ -21,7 +21,7 @@ transcript when you submit it. See [Games and scores](games-model.md).
 This is the heart of Marathon and the thing the whole design protects.
 
 Every internal node knows `pool_count` — how many *playable-pool* species sit
-beneath it (precomputed; see [`game-asset-format.md`](game-asset-format.md)). As
+beneath it (precomputed; see [`game-asset-format.md`](../data/game-asset-format.md)). As
 you name tips, the client increments `found_count` along each tip's lineage. A
 branch shows a **hidden label** — e.g. `2 hidden` — when:
 
@@ -51,8 +51,8 @@ Three rules, layered, keep labels to the live frontier:
    parent rolls them up into one label. Zoom or hover to expand into the sub-clade
    breakdown. No stacking five labels on one fork.
 
-See [Performance](performance.md#n-remaining-without-a-tree-walk) for
-counter updates and [Data pipeline](data-pipeline.md) for how a pack
+See [Performance](../engineering/performance.md#n-remaining-without-a-tree-walk) for
+counter updates and [Data pipeline](../data/data-pipeline.md) for how a pack
 defines the pool.
 
 ## Name resolution
@@ -64,7 +64,7 @@ prefers canonical names, then the more specific taxon, then popularity.
 A stable ID breaks remaining ties.
 
 Large packs can look up an unresolved name through the API. See
-[Large scopes](huge-scope-hybrid.md) for that path and
+[Large scopes](../data/huge-scope-hybrid.md) for that path and
 [Game configuration](lobby-and-config.md#name-collisions) for mixed packs.
 
 ## Layout stability

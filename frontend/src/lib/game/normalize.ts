@@ -6,7 +6,7 @@
 //
 // Plurals are NOT handled here: the build bakes both singular and plural keys
 // (index_keys), so "bears" and "bear" are both present as keys. Resolution stays a
-// single O(1) lookup. See docs/marathon-design.md#name-resolution.
+// single O(1) lookup. See docs/gameplay/marathon-design.md#name-resolution.
 
 export function normalize(name: string): string {
   return name

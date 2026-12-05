@@ -7,7 +7,7 @@
 //   - node types: found tip (bold), clade node, "N hidden" sister label
 //   - pan / zoom / fit
 //
-// See docs/marathon-design.md#layout-stability and docs/architecture.md.
+// See docs/gameplay/marathon-design.md#layout-stability and docs/engineering/architecture.md.
 
 import { cluster as d3cluster, hierarchy, type HierarchyPointNode } from "d3-hierarchy";
 import { AnimatePresence, motion } from "framer-motion";

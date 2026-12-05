@@ -29,4 +29,4 @@ The server supplies the daily configuration. It checks the date's pin first,
 then cycles through the configured rotation. If the rotation is empty, it
 uses the served scopes. Players get one daily result per day. Daily play
 feeds the global day streak. Free-play runs have their own results and stats.
-See [Admin](admin.md#how-the-daily-resolves) for the controls.
+See [Admin](../operations/admin.md#how-the-daily-resolves) for the controls.

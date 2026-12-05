@@ -33,7 +33,7 @@ the same board and pack picker.
   - **Names.** `tip.common` falls back to the binomial, so the "Common" lens silently served
     Latin for the two thirds of a Fish pack with no vernacular — plus Japanese labels and
     synonym binomials the harvest mistook for vernaculars. A real boolean now answers this
-    (`has_common`, see [`game-asset-format.md`](game-asset-format.md)), and any lens that
+    (`has_common`, see [`game-asset-format.md`](../data/game-asset-format.md)), and any lens that
     promises a common name draws only from species that have one.
   - **Pictures.** Nothing ever filtered on art. The doc used to claim fame carried it
     ("famous species are also the ones with photographs") — a proxy, and a leaky one: plenty
@@ -50,7 +50,7 @@ the same board and pack picker.
   baked flags), and gives up on them entirely if they'd leave a pack under 8 drawable tips —
   a small badly-covered pack must still deal a round.
 - **The draw favours species people know** (`fameBias`, admin-tunable — see
-  [`admin.md`](admin.md)). A uniform draw over a 6,000-species pack mostly produced rounds
+  [`admin.md`](../operations/admin.md)). A uniform draw over a 6,000-species pack mostly produced rounds
   like "Puntilla tuco-tuco vs Furtive tuco-tuco": unanswerable, so a coin flip rather than a
   question. The skew decays across the generator's attempts, so a strong bias can never make
   a pack unplayable — it only changes which end we look at first. **Both ends implement it**:
@@ -144,7 +144,7 @@ versus.
 
 Topology only. Each tip carries its `lineage` (ordered root→parent ancestor node
 ids); each node carries a taxonomic `rank` and a `depth`
-([`game-asset-format.md`](game-asset-format.md)). There are **no branch lengths and
+([`game-asset-format.md`](../data/game-asset-format.md)). There are **no branch lengths and
 no sequences** — so anything genetic is *new data*, not a query.
 
 ### The metric: a pluggable distance engine
@@ -193,7 +193,7 @@ about node distance). **The fix is the round generator, not a fancier metric:**
 ## Realtime architecture (versus)
 
 The app serves HTTP and WebSocket traffic through one ASGI stack. See
-[Deployment](deployment.md) for ingress and service layout.
+[Deployment](../operations/deployment.md) for ingress and service layout.
 
 - **One ASGI stack** — gunicorn with a uvicorn worker (`-k uvicorn.workers.UvicornWorker`,
   see `backend/Dockerfile`) serves HTTP *and* websockets from one image. Django 6 runs the

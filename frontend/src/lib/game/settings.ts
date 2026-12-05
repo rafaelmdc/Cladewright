@@ -2,7 +2,7 @@
 // behaviour, infinite-time for free exploration) — persisted to localStorage so a tuning
 // session survives reloads. The *defaults* a fresh run starts from are admin-configurable:
 // the backend serves them from GameDefaults (see fetchGameDefaults), and they're applied over
-// the hardcoded fallbacks below. See docs/marathon-design.md + docs/admin.md.
+// the hardcoded fallbacks below. See docs/gameplay/marathon-design.md + docs/operations/admin.md.
 
 export type TreeLayout = "radial" | "rectangular";
 
@@ -136,7 +136,7 @@ export function saveSettings(s: GameSettings): void {
 // from a run's GameConfig: the in-game gear edits these (the only thing tunable mid-run); the
 // lobby owns the gameplay settings, frozen at start. Kept in sync with the schema's
 // `visual: true` fields (lib/game/schema.ts). A shared config code carries gameplay, never
-// these personal display choices. See docs/lobby-and-config.md.
+// these personal display choices. See docs/gameplay/lobby-and-config.md.
 export const VISUAL_KEYS = [
   "treeLayout",
   "showScientific",

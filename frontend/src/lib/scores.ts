@@ -1,6 +1,6 @@
 // Score submission + leaderboard read. A run is submitted as its TRANSCRIPT (the ordered
 // ids the player placed); the server re-scores it — the client's own count is never the
-// source of truth. See docs/architecture.md + apps/scores.
+// source of truth. See docs/engineering/architecture.md + apps/scores.
 
 import { csrfToken } from "./auth";
 

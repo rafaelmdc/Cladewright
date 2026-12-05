@@ -205,7 +205,7 @@ class PipelineJobAdmin(admin.ModelAdmin):
                            "monthly Wikipedia pageview DB once (then every fame build reuses it "
                            "— do this before a huge-scope build). A separate worker runs the job "
                            "— refresh to watch status. Standard scope filters "
-                           "(mammalia/aves/reptilia/amphibia/fish) are in docs/pipeline-jobs.md.",
+                           "(mammalia/aves/reptilia/amphibia/fish) are in docs/data/pipeline-jobs.md.",
         }),
         ("Build asset (ignored for a Download job)", {
             "fields": ("scope_key", "label", "scope_filter", "enrich", "include_extinct",

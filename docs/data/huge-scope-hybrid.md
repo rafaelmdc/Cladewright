@@ -24,7 +24,7 @@ bundled backbone. See [Asset format](game-asset-format.md) for the contract.
    Suggestions use a separate debounced search path.
 
 Mixed packs retain their own membership filters and versions. See
-[Game configuration](lobby-and-config.md#name-collisions) for tie-breaking.
+[Game configuration](../gameplay/lobby-and-config.md#name-collisions) for tie-breaking.
 
 ## Building a large pack
 

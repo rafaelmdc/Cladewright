@@ -1,6 +1,6 @@
 // Shared setting-control primitives + a schema-driven renderer. Extracted from SettingsPanel
 // (#96) so the lobby and the in-game gear render the SAME controls from the per-game schema
-// (lib/game/schema.ts) instead of each hardcoding them. See docs/lobby-and-config.md.
+// (lib/game/schema.ts) instead of each hardcoding them. See docs/gameplay/lobby-and-config.md.
 
 import type { GameSettings } from "../../lib/game/settings";
 import type { SettingField } from "../../lib/game/schema";

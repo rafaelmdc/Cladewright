@@ -5,7 +5,7 @@ for a versus duel: it authenticates the socket, refuses any frame from a non-par
 (IDOR), owns the countdown, grades every round server-side, and never leaks the correct
 side or the opponent's pick before the reveal.
 
-Security posture (docs/clade-clash-design.md#security-model):
+Security posture (docs/gameplay/clade-clash-design.md#security-model):
   * connect requires an authenticated user AND a signed join token for THIS match + seat;
   * every mutating frame re-checks the sender is a participant (the socket is bound to one
     seat at connect, so a frame can only ever act as that seat);

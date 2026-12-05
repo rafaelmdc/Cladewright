@@ -1,6 +1,6 @@
 // What a Clade Clash match looks like to the board, whoever is running it.
 //
-// Clade Clash is ONE game with several ways to play (docs/clade-clash-design.md), but it was
+// Clade Clash is ONE game with several ways to play (docs/gameplay/clade-clash-design.md), but it was
 // built as two: a client-side page for solo/bot and a websocket page for versus, each with its
 // own HUD, timer, cards, reveal and game-over card. The game rules are identical — same health
 // model, same damage curve, same reveal — so every change had to be made twice, and the two

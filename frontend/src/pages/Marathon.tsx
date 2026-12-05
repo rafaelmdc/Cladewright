@@ -1,7 +1,7 @@
 // Marathon — the primary game. The tree canvas is the whole UI; a floating HUD holds
 // the timer, the single name input, score, and the live count. A typed name resolves
 // (exact alias lookup), routes onto the induced tree, and — when it places a NEW node —
-// adds time + score. Full design: docs/marathon-design.md.
+// adds time + score. Full design: docs/gameplay/marathon-design.md.
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";

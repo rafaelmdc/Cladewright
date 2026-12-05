@@ -38,7 +38,7 @@ make dev
 
 ## Load a playable pack
 
-Build an asset using the [data pipeline](data-pipeline.md) or place a
+Build an asset using the [data pipeline](../data/data-pipeline.md) or place a
 prebuilt asset under `data/out/`. The backend container mounts that
 directory under `/data/out/`. For a Mammalia asset, run:
 
@@ -47,7 +47,7 @@ make seed ASSET=/data/out/mammalia.json
 ```
 
 To rebuild a published pack, use the commands and scope settings in
-[Pipeline jobs](pipeline-jobs.md). The pipeline installs separately from
+[Pipeline jobs](../data/pipeline-jobs.md). The pipeline installs separately from
 the serving app and depends on a pinned Braidworks release.
 
 ## Run Django directly

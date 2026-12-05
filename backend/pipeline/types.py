@@ -1,5 +1,5 @@
 """
-Internal pipeline types (not the wire format — that's docs/game-asset-format.md).
+Internal pipeline types (not the wire format — that's docs/data/game-asset-format.md).
 
 These are the in-memory shapes passed between stages. Kept deliberately small;
 flesh out fields as stages are implemented in Phase 1.

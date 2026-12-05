@@ -105,7 +105,7 @@ The build uses `BraidworksProvider` with `--enrich braidworks`. It harvests
 names for species and clades. The default `OfflineProvider` supports local
 builds without external enrichment. The build worker and local pipeline
 environment install the same pinned packages from
-[`requirements-pipeline.txt`](../backend/requirements-pipeline.txt).
+[`requirements-pipeline.txt`](../../backend/requirements-pipeline.txt).
 
 The provider also looks up English Wikipedia pageviews for the popularity
 score (`fame`). Large builds can reuse the local pageview database. See
@@ -166,7 +166,7 @@ environment by shipping the JSON. One load writes both representations of the sa
   gets a **GIN trigram index** (a Postgres-only, vendor-guarded migration) so `/search`
   autocomplete is fast over millions of names. This is what *incremental mode* serves for
   the huge scope (all-Animalia), where the blob would be too big to ship. See
-  [`architecture.md`](architecture.md#scaling-to-huge-scope).
+  [`architecture.md`](../engineering/architecture.md#scaling-to-huge-scope).
 
 `load_gamedata` is idempotent per `(scope, version)` and computes node depth + lineage
 from the asset's parent pointers at load time.

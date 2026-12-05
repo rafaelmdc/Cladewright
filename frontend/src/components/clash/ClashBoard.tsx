@@ -2,7 +2,7 @@
 //
 // Facing health bars, a specimen between two candidates, the reveal figure, the countdown.
 // This used to exist twice, once in each page, because solo and versus were built as two
-// games; they are one game with two ways to play (docs/clade-clash-design.md), so every
+// games; they are one game with two ways to play (docs/gameplay/clade-clash-design.md), so every
 // change had to be made twice and the two drifted — versus never got the reveal figure, and
 // solo never got the opponent's display name.
 //

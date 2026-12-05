@@ -17,7 +17,7 @@ size; the *shape* is what's contractual.
 - **Make play O(lineage length).** All MRCA / proximity / "remaining" operations
   read precomputed fields; no graph search at play time. The client interns node
   ids to integer indices and works over typed arrays — see
-  [`performance.md`](performance.md). String ids stay in the asset for readability;
+  [`performance.md`](../engineering/performance.md). String ids stay in the asset for readability;
   the runtime is integer-only.
 - **Self-describing & reproducible.** A provenance block pins exactly how it was
   built.
@@ -63,8 +63,8 @@ One entry per internal node kept in the induced tree.
   shows the hidden label when `pool_count - found_count <= hidden_label_max` and
   `found_count >= 1`. `found_count` is maintained incrementally in `O(L)` per name
   by walking the named tip's `lineage`; nothing scans all nodes. See
-  [`marathon-design.md`](marathon-design.md#the-n-remaining-mechanic) and
-  [`performance.md`](performance.md#n-remaining-without-a-tree-walk).
+  [`marathon-design.md`](../gameplay/marathon-design.md#the-n-remaining-mechanic) and
+  [`performance.md`](../engineering/performance.md#n-remaining-without-a-tree-walk).
 - Degree-2 nodes are kept **only** where a rank label or hint should attach;
   otherwise collapsed, so the tree has no empty filler chains.
 
@@ -96,7 +96,7 @@ One entry per internal node kept in the induced tree.
 
 - `lineage` is the precomputed ancestor path; it makes MRCA and "which clades does
   naming this tip complete?" a prefix walk, no tree traversal. At load it is
-  interned to an `Int32Array` of node indices (see [`performance.md`](performance.md)).
+  interned to an `Int32Array` of node indices (see [`performance.md`](../engineering/performance.md)).
 - **`common` is never null on a tip** — it falls back to `sci` when no vernacular is known,
   which is the right thing for a display string and a trap for anything that needs to *know*.
   Two thirds of the Fish pack have no vernacular, so a game mode promising common names was
@@ -137,10 +137,10 @@ Targets are distinguishable by id prefix: `tip:` = species, anything else (`fam:
   Players never type underscores, and no display name (`tip.common`, `node.sci`)
   carries one. The frontend must normalize the player's query the *same* way before
   lookup. Scientific names index too.
-- See [name resolution](marathon-design.md#name-resolution) for how the
+- See [name resolution](../gameplay/marathon-design.md#name-resolution) for how the
   runtime resolves overlapping aliases.
 - Naming a clade target is allowed but only *rewards* the player when it places a new
-  node (see [`marathon-design.md`](marathon-design.md)).
+  node (see [`marathon-design.md`](../gameplay/marathon-design.md)).
 
 ## Client-side state derived at runtime (not in the asset)
 

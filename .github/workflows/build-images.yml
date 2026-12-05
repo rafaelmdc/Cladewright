@@ -1,5 +1,5 @@
 # Build + push the three Cladewright images to Docker Hub. Argo CD's image-updater watches
-# the `latest` tag (digest strategy) and rolls the cluster — see docs/deployment.md.
+# the `latest` tag (digest strategy) and rolls the cluster — see docs/operations/deployment.md.
 #
 # Repo secrets required:
 #   DOCKERHUB_USERNAME  (e.g. hydrodog11)

@@ -2,7 +2,7 @@
 Django settings for Cladewright — Phase 0 scaffold.
 
 Intentionally minimal and dev-oriented. Secrets, DB, and OAuth credentials move
-to environment variables before any real deployment. See docs/architecture.md for
+to environment variables before any real deployment. See docs/engineering/architecture.md for
 the backend's (deliberately small) responsibilities.
 """
 from __future__ import annotations

@@ -2,7 +2,7 @@
 
 Realtime human-vs-human duel. Unlike solo (0027), Versus does its own pack pick +
 matchmaking on its page, so it skips the generic /play/:mode lobby — the Hub card links
-straight to ``route`` (/clash/versus). See docs/clade-clash-design.md.
+straight to ``route`` (/clash/versus). See docs/gameplay/clade-clash-design.md.
 """
 from __future__ import annotations
 

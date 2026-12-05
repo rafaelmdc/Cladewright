@@ -2,8 +2,8 @@
 
 The offline ETL that turns a Catalogue of Life dump into the game-data asset.
 Driven by `manage.py build_gamedata`; **never** imported by request handlers. Full
-design: [`../../docs/data-pipeline.md`](../../docs/data-pipeline.md). Output
-contract: [`../../docs/game-asset-format.md`](../../docs/game-asset-format.md).
+design: [Data pipeline](../../docs/data/data-pipeline.md). Output
+contract: [Asset format](../../docs/data/game-asset-format.md).
 
 Stages (one module each):
 

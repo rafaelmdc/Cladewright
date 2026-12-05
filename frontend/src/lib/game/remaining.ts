@@ -2,7 +2,7 @@
 // found_count is maintained incrementally: naming a tip increments only the ≤~25
 // nodes on its lineage path (O(L)), and because `remaining` only ever decreases,
 // each branch crosses the reveal threshold at most once. Nothing scans all nodes.
-// Full design + complexity table: docs/performance.md.
+// Full design + complexity table: docs/engineering/performance.md.
 
 import type { InternedAsset } from "../asset/types";
 
@@ -66,5 +66,5 @@ export class RemainingTracker {
   // TODO(phase-3): deepest-branch roll-up — among active labels on a path, show the
   // count on the deepest VISIBLE node and suppress shallower ancestors unless the
   // player expands them (zoom/hover). Local to the named tip's path. See
-  // docs/marathon-design.md#why-this-doesnt-clutter.
+  // docs/gameplay/marathon-design.md#why-this-doesnt-clutter.
 }

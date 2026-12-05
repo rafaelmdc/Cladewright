@@ -36,7 +36,7 @@ def _game_labeler():
     """A function (mode, difficulty) -> 'Marathon · Common'. Base name comes from the admin
     GameModeConfig (falling back to the GameMode label); difficulty is the lens, shortened
     (Common / Sci) so composed labels don't truncate on cards. The scoring unit is
-    (mode, difficulty) — see docs/games-model.md."""
+    (mode, difficulty) — see docs/gameplay/games-model.md."""
     cfg = dict(GameModeConfig.objects.values_list("mode", "label"))
     base = dict(GameMode.choices)
     short_diff = {"common": "Common", "scientific": "Sci"}

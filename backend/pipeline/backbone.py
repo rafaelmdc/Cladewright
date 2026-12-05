@@ -5,7 +5,7 @@ One internal node per distinct (rank, name) lineage cell; one tip per species.
 A (rank, name) that appears under two different parents (a homonym) gets a distinct
 node so unrelated clades never merge. Covers ALL ingested animals — it is the
 routing structure; only the pool-induced portion is shipped (Stage 5). See
-docs/data-pipeline.md §Stage 2.
+docs/data/data-pipeline.md §Stage 2.
 """
 from __future__ import annotations
 

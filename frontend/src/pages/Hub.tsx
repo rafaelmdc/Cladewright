@@ -1,7 +1,7 @@
 // Landing hub — a clean game picker. One card per game (links to that game's lobby, where you
 // pick packs + difficulty + settings); a single site-wide Daily strip on top. Difficulty and
 // pack selection used to live here — they moved into the per-game lobby (/play/:mode) so the
-// hub stays uncluttered as more games arrive. See docs/lobby-and-config.md + games-model.md.
+// hub stays uncluttered as more games arrive. See docs/gameplay/lobby-and-config.md + games-model.md.
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 

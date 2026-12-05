@@ -4,7 +4,7 @@ Stage 5 — build + write the game-data asset.
 Precompute everything the client needs so play is O(lineage length): the
 pool-induced backbone (only nodes ancestral to some pool tip), per-node pool_count,
 per-tip ancestor-id lineage, traits, the alias index, and a provenance block. Exact
-shape: docs/game-asset-format.md. (Fame/time_weight are post-MVP — not emitted.)
+shape: docs/data/game-asset-format.md. (Fame/time_weight are post-MVP — not emitted.)
 """
 from __future__ import annotations
 

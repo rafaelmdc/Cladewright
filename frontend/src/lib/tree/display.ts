@@ -1,6 +1,6 @@
 // Build the nested render hierarchy from the induced-tree state. This is the bridge
 // between the integer-indexed game state and d3-hierarchy, which the renderer lays out
-// radially. Two readability rules from docs/marathon-design.md are applied here:
+// radially. Two readability rules from docs/gameplay/marathon-design.md are applied here:
 //   - degree-2 collapse: long single-child backbone chains render as one edge, so the
 //     canvas shows the minimal MRCA tree, not every intermediate rank.
 //   - deepest-branch "N hidden": among eligible ancestors on a path, only the deepest

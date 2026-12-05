@@ -1,7 +1,7 @@
 """
 Asset conformance checks — the asset's contract, enforced before write.
 
-Mirrors docs/game-asset-format.md §Validation. A build must FAIL rather than ship a
+Mirrors docs/data/game-asset-format.md §Validation. A build must FAIL rather than ship a
 bad asset. Crucially, ``pool_count`` is recomputed and compared, never trusted.
 """
 from __future__ import annotations

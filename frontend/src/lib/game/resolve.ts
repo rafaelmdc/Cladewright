@@ -1,7 +1,7 @@
 // resolve(query) — turn typed text into a placement target (a species tip or a
 // nameable clade node), or null. Comprehensiveness, not fuzzy matching: a single
 // normalize() lookup in the baked alias index, then a deterministic tie-break.
-// See docs/marathon-design.md#name-resolution.
+// See docs/gameplay/marathon-design.md#name-resolution.
 
 import type { InternedAsset, Target } from "../asset/types";
 import { normalize } from "./normalize";
@@ -69,7 +69,7 @@ export function resolve(asset: InternedAsset, query: string, scientificOnly = fa
   //    specialised, intentional pick, so keep only candidates from the smallest pack present
   //    and let the rules below settle it WITHIN that pack. `packSize` is set only for a merged
   //    asset (single-pack play has no overlap), so this is a no-op there. See
-  //    docs/lobby-and-config.md#name-collisions.
+  //    docs/gameplay/lobby-and-config.md#name-collisions.
   if (asset.packSize) {
     let min = Infinity;
     for (const t of cands) min = Math.min(min, asset.packSize.get(t.id) ?? Infinity);

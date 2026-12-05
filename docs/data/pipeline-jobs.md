@@ -2,7 +2,7 @@
 
 Copy-paste values for the admin **Pipeline jobs → Add** form (`/admin/gamedata/pipelinejob/add/`).
 A worker runs each job; watch its status/log on the change page. This list mirrors the build
-manifest in [`backend/scripts/build_starter_scopes.sh`](../backend/scripts/build_starter_scopes.sh)
+manifest in [`backend/scripts/build_starter_scopes.sh`](../../backend/scripts/build_starter_scopes.sh)
 — that script is the source of truth; keep them in sync.
 
 All builds use **enrich = `braidworks`** (real Wikidata common names) and **include extinct =

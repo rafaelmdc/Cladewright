@@ -4,7 +4,7 @@
 //   * remote mode — /search for candidates, /resolve the best one, fold its lineage into
 //     the growing asset, return the Target. The server-side hit is cached, so re-typing a
 //     placed organism never re-fetches.
-// See docs/architecture.md#scaling-to-huge-scope and AGENTS.md (keep the server light).
+// See docs/engineering/architecture.md#scaling-to-huge-scope and AGENTS.md (keep the server light).
 
 import { foldResolved } from "../asset/growable";
 import { mightContain } from "../asset/membership";

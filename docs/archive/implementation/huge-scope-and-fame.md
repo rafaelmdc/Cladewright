@@ -1,8 +1,11 @@
 # Huge-scope delivery + popularity ranking — implementation plan
 
 > **Status: planned, not built.** Actionable plan for issue #42's Track B; the original
-> design note is [`../huge-scope-hybrid.md`](../huge-scope-hybrid.md). Track A
+> design note is [`../huge-scope-hybrid.md`](../../data/huge-scope-hybrid.md). Track A
 > (compression/brotli) shipped in PR #51.
+
+> Historical implementation plan. Use [Large scopes](../../data/huge-scope-hybrid.md)
+> for current behavior and [Pipeline jobs](../../data/pipeline-jobs.md) to build a pack.
 
 ## Context
 
@@ -175,7 +178,7 @@ immediately, independent of huge scopes; later it ranks the notable top-N.
   `schema` minor); persist the join so rebuilds stay deterministic.
 - **Immediate payoffs** on current scopes: ambiguity tiebreak in name resolution
   (`frontend/src/lib/game/resolve.ts`, `SearchView`) so famous "robin" wins; the deferred
-  Marathon obscurity time-bonus (`docs/marathon-design.md`).
+  Marathon obscurity time-bonus (`docs/gameplay/marathon-design.md`).
 
 ## Phased plan
 

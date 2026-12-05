@@ -2,10 +2,10 @@
 # Build every Cladewright "starter scope" game-data asset from one CoL ColDP dump, so a
 # fresh machine can reproduce the full playable set with a single command. Each scope is a
 # monophyletic CoL clade we ship as a downloadable blob; the manifest below is the single
-# source of truth (the Makefile `starter-scopes` rule and docs/development.md both point
+# source of truth (the Makefile `starter-scopes` rule and docs/engineering/development.md both point
 # here).
 #
-# Prereqs (see docs/development.md):
+# Prereqs (see docs/engineering/development.md):
 #   make col-dump        # one ~1 GB download -> data/coldp_col  (or pass COLDP=)
 #   make pipeline-venv   # backend/.venv-pipeline with Braidworks
 #

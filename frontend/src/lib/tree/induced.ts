@@ -2,7 +2,7 @@
 // clades) through their MRCAs. Grown incrementally — never rebuilt — using a `present`
 // set over node indices. Attaching a tip is O(L): mark its root→parent lineage present;
 // the deepest node already present is the attach point.
-// See docs/performance.md#induced-display-tree--grown-never-rebuilt.
+// See docs/engineering/performance.md#induced-display-tree--grown-never-rebuilt.
 
 import type { InternedAsset, Target } from "../asset/types";
 
@@ -47,7 +47,7 @@ function markLineage(tree: InducedTree, lineage: Int32Array): number {
 
 /**
  * Place a resolved target (tip or clade) onto the display tree. Returns the reward
- * classification (docs/marathon-design.md#reward-tiers):
+ * classification (docs/gameplay/marathon-design.md#reward-tiers):
  *   - new        — no already-placed ancestor or descendant → full reward
  *   - refinement — sits below a clade you already named → small reward
  *   - duplicate  — already placed, or an ancestor of what you have → no reward

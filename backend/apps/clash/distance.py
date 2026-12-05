@@ -9,7 +9,7 @@ The metric here MUST match the client's so a round looks identical on both ends.
 The asset is topology-only: each tip carries a ``lineage`` (root->parent ancestor node ids)
 and each node a taxonomic ``rank``. "Closer" = deeper most-recent common ancestor (longer
 shared lineage prefix); nodal edge distance is the tiebreak/alternative metric. All O(L)
-over the lineage lists. See docs/clade-clash-design.md#the-distance-signal.
+over the lineage lists. See docs/gameplay/clade-clash-design.md#the-distance-signal.
 """
 from __future__ import annotations
 

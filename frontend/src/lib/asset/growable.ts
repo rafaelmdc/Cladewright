@@ -1,6 +1,6 @@
 // A *growable* InternedAsset for huge-scope "remote" mode. The blob is never
 // downloaded; the asset starts empty and grows one organism at a time from the
-// /resolve endpoint (see docs/architecture.md#scaling-to-huge-scope). The play loop
+// /resolve endpoint (see docs/engineering/architecture.md#scaling-to-huge-scope). The play loop
 // (resolve/place/RemainingTracker/induced/mrca) reads the SAME InternedAsset shape, so
 // once a tip + its lineage are folded in here, everything downstream works unchanged.
 //

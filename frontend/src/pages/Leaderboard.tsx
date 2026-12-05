@@ -1,6 +1,6 @@
 // Browsable leaderboards. A game dropdown picks the board; free-play boards are an
 // all-time (scope × difficulty) matrix, while the daily board is date-indexed with history
-// (◀/▶) and a server-decided scope. See docs/games-model.md.
+// (◀/▶) and a server-decided scope. See docs/gameplay/games-model.md.
 
 import { useEffect, useState } from "react";
 

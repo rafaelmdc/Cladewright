@@ -1,7 +1,7 @@
 """
 Score submission + leaderboard read.
 
-The critical rule (docs/architecture.md): a submitted Marathon run is **re-scored
+The critical rule (docs/engineering/architecture.md): a submitted Marathon run is **re-scored
 server-side** from its transcript before it counts — the posted score is never trusted.
 Re-scoring reads the asset's denormalized lineages from the relational mirror
 (TaxonTip/TaxonNode), so it works for blob *and* huge no-blob scopes alike.
@@ -119,7 +119,7 @@ def _defaults_game(mode: str | None) -> str:
 class GameDefaultsView(APIView):
     """GET /api/scores/game-defaults/?mode= -> a game's admin-configured default tuning values,
     in the frontend GameSettings shape. Public; the SPA overlays them on its hardcoded
-    fallbacks so a fresh run starts from whatever the admin set (see docs/admin.md)."""
+    fallbacks so a fresh run starts from whatever the admin set (see docs/operations/admin.md)."""
 
     permission_classes: list = []
 
@@ -185,7 +185,7 @@ class ModifiersView(APIView):
 DAILY_MODE = GameMode.MARATHON_DAILY
 # The day streak is GLOBAL — one per user, advanced by playing ANY game's daily that day
 # (not per game). Stored on the Streak row under this sentinel key so it survives game
-# rotation. See docs/games-model.md.
+# rotation. See docs/gameplay/games-model.md.
 DAILY_STREAK_KEY = "daily"
 
 
@@ -252,7 +252,7 @@ def freeze_daily(day: dt.date) -> tuple[str, str, str] | None:
 class DailyView(APIView):
     """GET /api/scores/daily/ -> today's single site-wide daily (the Hub strip reads this).
     One shared puzzle a day: a fixed scope + default settings, ranked. Carries the signed-in
-    player's streak and whether they've already played today. See docs/games-model.md."""
+    player's streak and whether they've already played today. See docs/gameplay/games-model.md."""
 
     permission_classes: list = []
 
@@ -641,7 +641,7 @@ def _parse_date(s: str | None) -> dt.date | None:
 def _update_player_stats(user, mode: str, difficulty: str, score: int, placed_tips) -> None:
     """Fold one run into the per-(user, mode, difficulty) aggregate + that game's unique-
     species set. Called inside the submit transaction so stats never drift from the runs.
-    The scoring unit is (mode, difficulty) — see docs/games-model.md."""
+    The scoring unit is (mode, difficulty) — see docs/gameplay/games-model.md."""
     # The unique-species set is a single roaring-bitmap row (#55): OR this run's placements
     # in and read back the new cardinality (no per-species rows to insert or count).
     unique = add_named(user, mode, difficulty, list(placed_tips))

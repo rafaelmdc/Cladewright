@@ -1,6 +1,6 @@
 // Today's single site-wide daily (the Hub strip + the daily play mode read this). One
 // shared puzzle a day: a fixed scope + default settings, ranked, one shot. See
-// docs/games-model.md and apps/scores DailyView.
+// docs/gameplay/games-model.md and apps/scores DailyView.
 
 export interface DailyInfo {
   date: string;

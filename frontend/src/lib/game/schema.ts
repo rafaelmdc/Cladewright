@@ -2,7 +2,7 @@
 // gear, for the visual subset) render from, instead of hardcoding controls. A new game ships
 // its schema here; no bespoke UI. Score-easing settings resolve to a multiplier server-side
 // (apps/scores/multipliers.py, mirrored in lib/game/multipliers.ts for the lobby preview).
-// See docs/lobby-and-config.md.
+// See docs/gameplay/lobby-and-config.md.
 
 import type { GameSettings } from "./settings";
 
@@ -91,7 +91,7 @@ export function schemaFor(mode: string): SettingField[] {
 
 /** Games where the lobby asks WHO you're playing against, and where Start sends you.
  *
- *  Clade Clash is ONE game with several ways to play (see docs/clade-clash-design.md) — the
+ *  Clade Clash is ONE game with several ways to play (see docs/gameplay/clade-clash-design.md) — the
  *  opponent is a lobby choice, NOT a second game mode. Adding a mode row per way to play is
  *  what put two Clade Clash cards on the Hub; scores migration 0029 undid that.
  *

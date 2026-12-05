@@ -2,7 +2,7 @@
 //
 // Clade Clash is a game of looking at an animal, so a round whose cards are empty hatched
 // panels is not a round. We assumed fame carried the art ("famous species are the ones with
-// photographs" — docs/clade-clash-design.md), but fame is a proxy and a leaky one: plenty of
+// photographs" — docs/gameplay/clade-clash-design.md), but fame is a proxy and a leaky one: plenty of
 // mid-fame fish have a common name, a Wikipedia article and no photo at all. Nothing was ever
 // actually FILTERED, which is what #146 reports.
 //

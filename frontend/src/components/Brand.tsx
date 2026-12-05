@@ -1,5 +1,5 @@
 // Brand chrome shared across pages: the leaf wordmark and the mode nav. Matches
-// docs/examples/ — Caveat wordmark + mono nav pills, active mode filled ink.
+// docs/archive/wireframes/ — Caveat wordmark + mono nav pills, active mode filled ink.
 
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";

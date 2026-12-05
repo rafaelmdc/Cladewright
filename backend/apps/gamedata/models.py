@@ -10,7 +10,7 @@ Two representations of the SAME build, populated together by ``load_gamedata``:
     (all-Animalia) the blob is too big to ship, so the client instead resolves names via
     the trigram-indexed ``Alias`` table and lazily fetches each placed organism's
     denormalized ``lineage``. Gameplay logic stays client-side either way; only the
-    *delivery* differs. See docs/data-pipeline.md and docs/architecture.md.
+    *delivery* differs. See docs/data/data-pipeline.md and docs/engineering/architecture.md.
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ class PipelineJob(models.Model):
     """A queued asset-build request. The admin enqueues one; a SEPARATE worker (with the
     pipeline deps — Braidworks + the CoL dump) claims it and runs build_gamedata +
     load_gamedata, updating status/log. The web process never runs the heavy build. See
-    docs/data-pipeline.md."""
+    docs/data/data-pipeline.md."""
 
     class Status(models.TextChoices):
         QUEUED = "queued", "Queued"

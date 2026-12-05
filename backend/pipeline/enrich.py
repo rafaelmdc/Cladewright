@@ -5,7 +5,7 @@ CoL VernacularName (Stage 1) covers famous animals but leaves gaps. The real
 implementation closes those via a **Braidworks** weaver: wikidata vernacular +
 enwiki title + P13176 common-name items fill the name gaps that make natural-name
 resolution feel right. Display-name precedence: CoL vernacular → Wikidata →
-scientific. See docs/data-pipeline.md §Stage 4.
+scientific. See docs/data/data-pipeline.md §Stage 4.
 
 (The popularity/obscurity "fame" system — Wikipedia pageviews driving time bonuses —
 is post-MVP and intentionally not built here; the pool is all species, so nothing

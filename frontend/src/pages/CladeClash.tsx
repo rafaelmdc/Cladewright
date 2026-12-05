@@ -7,7 +7,7 @@
 // ways to play, one surface. This page's whole job is to load the pack the lobby chose and
 // hand a driver to the board.
 //
-// See docs/clade-clash-design.md.
+// See docs/gameplay/clade-clash-design.md.
 
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";

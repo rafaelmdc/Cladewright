@@ -1,4 +1,4 @@
-"""Root URL config. The API is deliberately tiny — see docs/architecture.md."""
+"""Root URL config. The API is deliberately tiny — see docs/engineering/architecture.md."""
 import os
 
 from django.contrib import admin

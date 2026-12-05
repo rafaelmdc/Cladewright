@@ -6,7 +6,7 @@
 // What "closer" MEANS is a pluggable DistanceEngine, so the metric can change (shared-clade
 // depth today; nodal edges or genetic divergence later) without touching the game loop. Phase
 // 0 runs client-side over the loaded (blob) pool — the same packs as Time Attack.
-// See docs/clade-clash-design.md.
+// See docs/gameplay/clade-clash-design.md.
 
 import type { AssetTip, InternedAsset } from "../asset/types";
 import { ensureImages, knownHasImage } from "../wikiImages";

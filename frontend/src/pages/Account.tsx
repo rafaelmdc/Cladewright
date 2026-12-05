@@ -240,7 +240,7 @@ const HEAT_FILL = [
  * aggregates across games), a single game shades by that game's best score/day (now
  * comparable). Click a day or drag a range to select; a comparison bar plot of the
  * selected days appears below. Columns are weeks (Sun→Sat); month labels on top, weekday
- * labels on the left. See docs/games-model.md. Dependency-free. */
+ * labels on the left. See docs/gameplay/games-model.md. Dependency-free. */
 function ActivityHeatmap({
   activity,
   days,

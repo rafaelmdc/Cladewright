@@ -7,7 +7,7 @@ It runs the offline pipeline (backend/pipeline/) and writes a versioned asset:
     ColDP ──ingest──▶ backbone ──pool select──▶ enrich ──▶ asset (validated)
 
 A build is a pure function of (ColDP dump, pinned dep versions, pool config) — same
-inputs, byte-identical asset. See docs/data-pipeline.md and docs/game-asset-format.md.
+inputs, byte-identical asset. See docs/data/data-pipeline.md and docs/data/game-asset-format.md.
 
 Phase 0: argument surface only; every stage raises NotImplementedError. Phase 1
 fills the stages in backend/pipeline/.

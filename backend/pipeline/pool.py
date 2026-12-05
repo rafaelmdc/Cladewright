@@ -13,7 +13,7 @@ floor so no major group is starved. The floor is a guarantee — every group kee
 deterministic capped mode for poorly-covered scopes; the popularity ranking that once
 drove it ("fame") is post-MVP, so selection is now purely by source_id.
 
-Order is fully deterministic (source_id). See docs/data-pipeline.md §Stage 3.
+Order is fully deterministic (source_id). See docs/data/data-pipeline.md §Stage 3.
 """
 from __future__ import annotations
 

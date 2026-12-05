@@ -6,7 +6,7 @@
 // so "closeness" is: how deep is the most-recent common ancestor (shared prefix), and how
 // many edges apart are the two tips. Everything here is O(L) over the lineage arrays.
 //
-// See docs/clade-clash-design.md#the-distance-signal.
+// See docs/gameplay/clade-clash-design.md#the-distance-signal.
 
 import type { InternedAsset } from "../asset/types";
 
@@ -53,7 +53,7 @@ export interface CloserResult {
  *  ancestry first, then smaller nodal distance; equal on both = a tie (-1), which the round
  *  generator rejects so ranked play never hinges on a coin flip. This is the authoritative
  *  judgement — the client can derive it, so integrity comes from server grading + timing,
- *  not from hiding this (see docs/clade-clash-design.md#security-model). */
+ *  not from hiding this (see docs/gameplay/clade-clash-design.md#security-model). */
 export function closer(asset: InternedAsset, center: string, y: string, z: string): CloserResult {
   const ry = relatedness(asset, center, y);
   const rz = relatedness(asset, center, z);

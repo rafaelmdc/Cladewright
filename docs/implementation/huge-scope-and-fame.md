@@ -4,6 +4,9 @@
 > design note is [`../huge-scope-hybrid.md`](../huge-scope-hybrid.md). Track A
 > (compression/brotli) shipped in PR #51.
 
+> Historical implementation plan. Use [Large scopes](../huge-scope-hybrid.md)
+> for current behavior and [Pipeline jobs](../pipeline-jobs.md) to build a pack.
+
 ## Context
 
 Some scopes are too big to ship as one blob even brotli'd — Arthropoda (~1.25 M species)

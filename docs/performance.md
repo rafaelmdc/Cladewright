@@ -126,10 +126,10 @@ stays small.
 
 ## Server
 
-- **Zero per-guess work.** No gameplay endpoint exists; the client plays against the
-  loaded asset. The backend only serves the (cacheable) asset, handles auth, and
-  persists/validates scores at end-of-run.
-- Score validation at submit re-scores one run (`O(names)`), not anything per keystroke.
+Complete packs resolve guesses in the browser. Large scopes can fetch an
+uncached name and lineage from the API. The browser continues to place the
+guess and score it locally. The server validates the transcript on submit.
+See [Large scopes](huge-scope-hybrid.md) for lookup and caching details.
 
 ## Complexity summary
 
@@ -140,7 +140,7 @@ stays small.
 | `remaining` for a shown label | `O(1)` |
 | Re-layout | only on new node, on the small induced tree |
 | Autocomplete keystroke | `O(1)` exact; capped+debounced prefix |
-| Per-guess server work | none |
+| Uncached guess outside a large pack’s starting asset | Indexed API lookup when the membership check allows it |
 
 Nothing in the play loop scales with pool size or backbone size. That is the whole
 performance strategy in one line.

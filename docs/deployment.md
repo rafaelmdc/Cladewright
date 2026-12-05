@@ -16,23 +16,23 @@ Five pieces, one namespace:
 
 | Piece | Kind | Image (`backend/Dockerfile*`, `frontend/Dockerfile`) | Notes |
 |---|---|---|---|
-| Django API | Deployment `cladewright-web` | `cladewright` | gunicorn; runs `migrate` + `collectstatic` on start; WhiteNoise serves admin static |
+| Django API | Deployment `cladewright-web` | `cladewright` | Gunicorn with Uvicorn workers; runs `migrate` + `collectstatic` on start; WhiteNoise serves admin static |
 | Pipeline worker | Deployment `cladewright-worker` | `cladewright-pipeline` | `celery -A cladewright worker`; mounts the CoL-dump volume; the ONLY thing with Braidworks + the dump |
 | Broker | Deployment `cladewright-redis` | `redis:7-alpine` | Celery broker; cluster-internal only |
 | Database | CNPG `Cluster` | — | Postgres, in-cluster |
-| Frontend SPA | Deployment `cladewright-frontend` | `cladewright-frontend` | nginx serving the Vite build; reverse-proxies `/api` + `/accounts` to the web Service (`BACKEND_UPSTREAM`). The public entrypoint |
+| Frontend SPA | Deployment `cladewright-frontend` | `cladewright-frontend` | nginx serving the Vite build; reverse-proxies `/api/`, `/accounts/`, and `/ws/` to the web Service (`BACKEND_UPSTREAM`). The public entrypoint |
 
 **Image delivery:** the three images are built + pushed to a container registry by CI; the
 cluster's argocd-image-updater watches them (digest strategy) and rolls the Deployments.
 
-## Hosts + routing
+## Hosts and routing
 
 Two public hosts, both reached over a Cloudflare tunnel that points straight at the in-cluster
 Services (TLS terminates at the tunnel/gateway):
 
 | host | → Service | serves |
 |---|---|---|
-| `cladewright.duarte-correia.pt` | `cladewright-frontend` | SPA; nginx proxies `/api` + `/accounts` to the web Service |
+| `cladewright.duarte-correia.pt` | `cladewright-frontend` | SPA; nginx proxies `/api/`, `/accounts/`, and `/ws/` to the web Service |
 | `cladewright-admin.duarte-correia.pt` | `cladewright-web` | the Django admin (`/admin`) + its WhiteNoise `/static` |
 
 The admin host is reachable but **staff-gated by Django auth**. The frontend proxies with
@@ -85,9 +85,10 @@ resets an existing admin.
 
 ## Releasing
 
-Push to `main` builds images stamped with the commit SHA; **`git tag vX.Y.Z && git push origin
-vX.Y.Z`** builds images stamped with that version. The version is baked into all three images
-(`APP_VERSION` build-arg) and surfaced so you can confirm a deploy landed:
+CI builds the three images on pushes to `main` and version tags. Once a
+release is on `main`, push a `vX.Y.Z` tag to stamp the build with that
+release. CI derives `APP_VERSION` from Git. Check the deployed version
+in these places:
 
 - **Site footer** — the frontend build; shows the API build in amber if they differ (a
   half-applied deploy).
@@ -110,7 +111,7 @@ is compressed dynamically.
    Re-queueing won't help a *deaf* worker — only a restart does.
 3. Jobs enqueued while Redis was down are lost (Redis is ephemeral) — **Re-queue** them after.
 
-**Cursed jobs (stuck even after a Redis restart).** The dead state is the `PipelineJob` rows:
+**Jobs still stuck after a Redis restart.** The dead state is the `PipelineJob` rows:
 Admin → Pipeline jobs → select → **⚠ PURGE** (drains the queue + deletes the job records;
 built **Asset versions are never touched**). Then restart the worker and re-create the build.
 

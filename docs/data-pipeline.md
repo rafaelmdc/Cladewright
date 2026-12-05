@@ -75,32 +75,14 @@ Turn the denormalized lineages into a single rooted tree:
 
 ## Stage 3 — Pool selection (what's playable and counted)
 
-The **playable pool** is the set of species nameable in-game and over which the "N
-remaining" counts range.
+The scope determines the eligible species. The pipeline computes counts along
+their lineages so Time Attack can report what is still hidden. A build can
+include extinct species and carry both total and extant-only counts. The
+client uses the appropriate count for the selected setting.
 
-**Decided: keep all non-extinct species in scope** (`select_pool(size=0)`) — the
-rose.systems/animalist model. Real-data evaluation justified this: for a
-well-covered clade the common-name coverage is excellent (Mammalia: **97.7%** CoL +
-~90% Wikidata), so there's no need to curate down to a famous few. With the whole
-clade in, the "N remaining" counts mean something all the way to the tips, and the
-reveal threshold keeps near-root counts hidden — so hints concentrate on small
-terminal clades, rewarding specificity (see
-[`marathon-design.md`](marathon-design.md)).
-
-- **Scope = a well-covered clade** (Mammalia, Aves, herps, fish, …), each also a
-  potential per-clade game. The poorly-covered long tail of all-Animalia is left out
-  by default (common-name coverage collapses there); open it later behind a
-  scientific-only mode.
-- **Extinct excluded (v1).** Fossil/extinct-only taxa are filtered out and not
-  counted; the `extinct` flag is **preserved** for a later themed paleo scope.
-- **Legacy capped mode** (`size>0`) remains in `select_pool`: deterministic top-N (by
-  `source_id`) with a per-clade floor guarantee — kept for any future scope too sparse
-  for an all-species pool. Not used for the well-covered clades. (It once ranked by
-  fame; that popularity ranking is post-MVP, so selection is now purely by id.)
-
-Source for the dataset: a real ColDP can be fetched per-clade with no auth via
-`backend/scripts/fetch_clb_coldp.py` (pages the ChecklistBank read API — used to pull
-all 6,459 Mammalia species + vernacular names for the evaluation).
+For large scopes, the build can ship a smaller starting asset while keeping
+the rest of the playable pool available through the API. See
+[Large scopes](huge-scope-hybrid.md).
 
 ## Stage 4 — Braidworks enrichment (common names)
 
@@ -119,27 +101,15 @@ species):
   "monkey", "kangaroo" live there, not on the family). Hangs off
   `organism.scientific_name`; the whole batch resolves in chunked SPARQL `POST`s.
 
-> **Status: built + wired.** `wikidata_weaver` exists, passes `verify --strict` + live
-> E2E; the planner routes `organism.scientific_name → {organism.vernacular_names,
-> wikipedia.title}`. Cladewright consumes it via `enrich.BraidworksProvider`, which
-> harvests names for **species *and* clade nodes** (so "bear" → Ursidae, "sloth" →
-> Folivora resolve). Run a real build with `--enrich braidworks`; the default stays
-> `OfflineProvider` so the pipeline still runs without it.
->
-> **Packaging:** Braidworks (`braidworks-core` + `wikidata_weaver`) is installed straight
-> from its **public GitHub repo** (`rafaelmdc/braidworks`), pinned to an immutable tag in
-> `backend/requirements-pipeline.txt` (`git+https://…@wikidata_weaver-v0.1.0#subdirectory=…`).
-> The same file feeds the local build venv and the pipeline worker image, so they're
-> identical. It is deliberately **not** in the serving image — only asset builds need it.
-> To bump: tag a new release in the Braidworks repo and change the `@ref` on both lines.
->
-> **Post-MVP (deferred):** the popularity/obscurity "fame" system — a
-> `wikipedia_weaver` pageview score that would weight the Marathon time bonus by
-> obscurity. Dropped for the MVP; the time bonus is novelty-only. Optional future
-> sources: `prop=redirects` for the long tail, `gbif_weaver` for sparse vernaculars.
+The build uses `BraidworksProvider` with `--enrich braidworks`. It harvests
+names for species and clades. The default `OfflineProvider` supports local
+builds without external enrichment. The build worker and local pipeline
+environment install the same pinned packages from
+[`requirements-pipeline.txt`](../backend/requirements-pipeline.txt).
 
-Enrichment runs over the pool *candidates* (a few thousand), not all 3.2M animals,
-so it is cheap and Braidworks' caching makes re-runs near-free.
+The provider also looks up English Wikipedia pageviews for the popularity
+score (`fame`). Large builds can reuse the local pageview database. See
+[Pipeline jobs](pipeline-jobs.md#3-fame-at-scale--download-the-pageview-db-once).
 
 Name handling produced here:
 
@@ -175,9 +145,8 @@ needs so play is O(lineage length):
   tip, with every degree-2 link kept only where a rank label or hint can attach.
 - Per node: `pool_count` (number of pool tips beneath it) — the denominator of
   "N remaining".
-- Per tip: ordered ancestor-id path (for O(L) MRCA), common+scientific names, and
-  biome/trait flags. (No fame/time_weight — the Marathon time bonus is novelty-only,
-  computed live; the pageview-based weighting is post-MVP.)
+- Per tip: ordered ancestor-id path (for O(L) MRCA), common+scientific names, popularity when available,
+  and biome or trait flags.
 - The alias/autocomplete index.
 - A **provenance block**: ColDP release, Braidworks version, pool config, build
   timestamp, asset `version`.
@@ -204,8 +173,9 @@ from the asset's parent pointers at load time.
 
 ## Reproducibility & versioning
 
-- A build is a pure function of (ColDP dump, pinned dep versions, pool config). Same
-  inputs → byte-identical asset.
+- To reproduce a pack, record the ColDP release, pinned dependencies, build
+  options, and enrichment snapshot. The asset records its build timestamp
+  separately from the taxonomy data.
 - The asset carries a monotonic `version`; the client caches by it and the backend
   serves the current one. Bumping the pool size or refreshing ColDP = new version,
   not an in-place edit.

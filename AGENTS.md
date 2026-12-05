@@ -6,12 +6,12 @@ in [`docs/`](docs/README.md).
 
 ## What this repo is
 
-Cladewright is a daily phylogenetics guessing game. The primary game is **Time attack**
-(internally `marathon_free`, route `/marathon`): name organisms against a clock and they
-sprout on a tree-of-life you build live. A **Django + DRF** backend serves a precomputed,
-versioned game-data asset and handles accounts/scores; a **React + TypeScript + Tailwind**
-SPA runs all gameplay client-side. The asset is built offline from a **Catalogue of Life**
-dump by the in-repo `backend/pipeline/`, with common names enriched via **Braidworks**.
+Cladewright has two taxonomy games. In **Time Attack** (`marathon_free`,
+`/marathon`), players name organisms against a clock and grow a tree. In
+**Clade Clash**, players choose which organism is more closely related to a
+specimen. Bot play runs in the browser. A server referee runs realtime versus.
+Both games use packs built from Catalogue of Life data and enriched through
+Braidworks.
 
 Orientation: [`README.md`](README.md) → [`docs/architecture.md`](docs/architecture.md). To
 find the right doc for a task, use the index: [`docs/README.md`](docs/README.md).
@@ -23,21 +23,20 @@ find the right doc for a task, use the index: [`docs/README.md`](docs/README.md)
 | the game-data asset shape | [`docs/game-asset-format.md`](docs/game-asset-format.md) (it's a contract — bump `version`) |
 | anything in the play loop (tree, counts, scoring, input) | [`docs/performance.md`](docs/performance.md) + [`docs/marathon-design.md`](docs/marathon-design.md) |
 | the build pipeline / enrichment | [`docs/data-pipeline.md`](docs/data-pipeline.md) |
+| Clade Clash rounds or multiplayer | [`docs/clade-clash-design.md`](docs/clade-clash-design.md) |
 | modes / daily / leaderboards / scoring | [`docs/games-model.md`](docs/games-model.md) |
 | deploy, CI, or recovering a stuck worker | [`docs/deployment.md`](docs/deployment.md) |
 | the admin (builds, prune/purge, moderation) | [`docs/admin.md`](docs/admin.md) |
 
 ## The load-bearing ideas (do not erode these)
 
-1. **Gameplay is client-side; data is precomputed.** The client loads the game-data
+1. **Time Attack gameplay is client-side.** The client loads the game-data
    asset and runs MRCA / proximity / "N remaining" locally. Do **not** add a
-   per-guess *scoring/judging* round-trip — the play loop is local. The **one**
-   sanctioned in-play server interaction is **huge-scope incremental delivery**
-   (`/search` + `/resolve`) for scopes too big to ship as a blob: the client lazily
+   per-guess *scoring/judging* round-trip — the play loop is local. Time Attack can use **incremental delivery**
+   (`/search` and `/resolve-name`) for scopes too big to ship as a blob: the client lazily
    fetches names + one organism's lineage and **grows its asset**, still judging locally.
-   Those endpoints stay **single-indexed-read + immutable/cacheable**; the client
-   **debounces search and caches every resolve**. Everything else (identity, scores,
-   daily seed) is the only other backend surface. See `docs/architecture.md`.
+   Keep lookups indexed and versioned. The client debounces search and caches
+   resolves. See [Architecture](docs/architecture.md).
 2. **The game-asset format is a contract.** [`docs/game-asset-format.md`](docs/game-asset-format.md)
    is the interface between the pipeline and the app. Both sides depend on its
    shape. Change it deliberately, keep its validation green, and bump `version`.
@@ -104,12 +103,3 @@ Treat this like a real open-source project — don't let work pile up uncommitte
 - **Never commit data artifacts or secrets** (`/data/`, dumps, `.env`, screenshots).
 - **Keep builds green before a PR:** `tsc`/lint (frontend), `validate_asset` + touched tests
   (backend).
-
-## Status
-
-Live and versioned (see `GET /api/version/`). Built: the full pipeline + Braidworks
-enrichment, the Time-attack game (scope mixing, themes, difficulty, refresh recovery),
-server-authoritative scores + per-scope and daily leaderboards, accounts, the admin +
-Celery build worker, brotli + IndexedDB-cached asset delivery, and Kubernetes/Argo
-deployment. Deferred/forward work lives in [GitHub issues](https://github.com/rafaelmdc/Cladewright/issues)
-(notably #42 optimization and the huge-scope path).
